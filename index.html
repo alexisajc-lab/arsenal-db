@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050505">
+<meta name="description" content="Una nueva era de Arsenal Don Bosco comienza el 23 de diciembre de 2026.">
+<title>Arsenal Don Bosco | Una nueva era</title>
+<style>
+@font-face{font-family:Anton;src:url('fonts/Anton.ttf') format('truetype');font-display:swap}
+@font-face{font-family:Mestizo;src:url('fonts/MestizoFont.ttf') format('truetype');font-display:swap}
+:root{--red:#a91616;--gold:#deaa0c;--cyan:#00c0da;--white:#f7f5f1;--black:#050505;--soft:#b8b8b8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--black);color:var(--white);font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
+body:after{content:"";position:fixed;inset:0;z-index:10;pointer-events:none;opacity:.10;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E")}
+.hero{min-height:100svh;position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:100px 22px 105px;background:radial-gradient(ellipse at 50% 18%,#a9161633,transparent 34%),radial-gradient(ellipse at 13% 78%,#deaa0c12,transparent 27%),radial-gradient(ellipse at 88% 78%,#00c0da13,transparent 28%),#050505}
+.hero:before{content:"";position:absolute;z-index:-1;width:min(900px,125vw);aspect-ratio:1;border:1px solid #ffffff12;border-radius:50%;box-shadow:0 0 0 65px #ffffff08,0 0 0 130px #ffffff05;left:50%;top:48%;transform:translate(-50%,-50%);animation:slowturn 80s linear infinite}
+.hero:after{content:"";position:absolute;z-index:-1;top:-25%;left:50%;transform:translateX(-50%);width:min(720px,110vw);height:85vh;background:linear-gradient(#ffffff16,transparent 75%);clip-path:polygon(43% 0,57% 0,100% 100%,0 100%);filter:blur(35px);opacity:.35}
+@keyframes slowturn{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.topbar{position:absolute;top:25px;left:25px;right:25px;display:flex;justify-content:space-between;gap:15px;color:#858585;font-size:9px;letter-spacing:.24em;text-transform:uppercase}
+.topbar span:last-child{text-align:right}.brand{display:flex;align-items:center;gap:0;margin-bottom:34px;font-family:Anton,Impact,sans-serif;font-size:clamp(23px,5vw,38px);letter-spacing:.025em;text-transform:uppercase}.brand span:nth-child(1){color:var(--red)}.brand span:nth-child(2){color:var(--gold)}.brand span:nth-child(3){color:var(--cyan)}
+.kicker{font-family:Mestizo,Georgia,serif;color:var(--gold);font-size:clamp(13px,2vw,17px);letter-spacing:.13em;text-transform:uppercase;margin-bottom:18px}
+h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(54px,11vw,118px);line-height:.9;letter-spacing:.005em;margin:0;max-width:1000px;text-wrap:balance}
+h1 .stroke{display:block;color:transparent;-webkit-text-stroke:1px #f7f5f1c9}
+.lead{color:#bcbcbc;font-size:clamp(13px,2vw,16px);line-height:1.85;letter-spacing:.045em;margin:25px 0 32px}
+.date{font-family:Mestizo,Georgia,serif;font-size:clamp(14px,2vw,18px);letter-spacing:.17em;padding:12px 18px;border-top:1px solid #ffffff35;border-bottom:1px solid #ffffff35;margin-bottom:30px}
+.countdown{display:grid;grid-template-columns:repeat(4,minmax(58px,112px));gap:clamp(8px,3vw,24px)}.unit{min-width:0}.number{display:block;font-variant-numeric:tabular-nums;font-size:clamp(36px,6.5vw,62px);font-weight:300;line-height:1;letter-spacing:-.06em}.unit-label{display:block;color:#858585;font-size:8px;letter-spacing:.2em;margin-top:12px}
+.bottomline{position:absolute;bottom:25px;left:20px;right:20px;color:#737373;font-size:8px;letter-spacing:.23em;text-transform:uppercase}
+.sound{position:absolute;bottom:59px;right:22px;border:1px solid #ffffff35;background:#111;color:#ddd;padding:10px 13px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}.sound:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:1px}.sound[aria-pressed="true"]:before{background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.launch{display:none;max-width:660px}.launch h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(44px,8vw,82px);line-height:.94;text-transform:uppercase;margin:0 0 18px}.launch p{color:#bcbcbc;line-height:1.8;margin:0 0 28px}.discover{border:1px solid var(--gold);background:var(--gold);color:#080808;padding:16px 24px;font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:.25s}.discover:hover{background:transparent;color:var(--gold);transform:translateY(-2px)}
+.reveal{display:none;min-height:65vh;padding:100px 22px;text-align:center;border-top:1px solid #ffffff1c;background:radial-gradient(ellipse at 50% 0%,#a9161624,transparent 55%),#080808}.reveal.visible{display:block;animation:up .8s ease both}.reveal h2{font-family:Anton,Impact,sans-serif;font-size:clamp(38px,7vw,76px);font-weight:400;text-transform:uppercase;margin:14px 0}.reveal p{max-width:570px;margin:auto;color:#aaa;line-height:1.8}.tricolor{height:3px;width:100px;margin:26px auto;background:linear-gradient(90deg,var(--red) 0 33.33%,var(--gold) 33.33% 66.66%,var(--cyan) 66.66%)}
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@media(max-width:480px){.topbar{top:17px;left:15px;right:15px;font-size:8px}.brand{margin-bottom:27px}.countdown{width:100%;max-width:390px;gap:3px}.unit-label{font-size:7px;letter-spacing:.12em}.sound{right:14px;bottom:55px}.bottomline{font-size:7px;bottom:19px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero" aria-label="Cuenta regresiva de Arsenal Don Bosco">
+<div class="topbar"><span>Arsenal Don Bosco</span><span>San Juan · Argentina</span></div>
+<div class="brand" aria-label="Arsenal Don Bosco"><span>ARSEN</span><span>AL</span><span>&nbsp;DB</span></div>
+<div class="kicker">Una nueva identidad está por llegar</div>
+<h1 id="headline">El cambio <span class="stroke">comienza ahora.</span></h1>
+<p class="lead" id="lead">Una nueva imagen. Una nueva historia.<br>El mismo sentimiento.</p>
+<div class="date" id="date">23 · 12 · 2026 &nbsp; / &nbsp; 14:06 HS (ARG)</div>
+<div class="countdown" id="countdown" aria-label="Tiempo restante">
+<div class="unit"><span class="number" id="days">000</span><span class="unit-label">DÍAS</span></div>
+<div class="unit"><span class="number" id="hours">00</span><span class="unit-label">HORAS</span></div>
+<div class="unit"><span class="number" id="minutes">00</span><span class="unit-label">MINUTOS</span></div>
+<div class="unit"><span class="number" id="seconds">00</span><span class="unit-label">SEGUNDOS</span></div>
+</div>
+<div class="launch" id="launch">
+<h2>El momento llegó.</h2>
+<p>Después de todo lo que imaginamos y construimos, comienza una nueva etapa para Arsenal Don Bosco.</p>
+<button class="discover" id="discover">Descubrir la nueva identidad&nbsp; ↗</button>
+</div>
+<button class="sound" id="sound" type="button" aria-pressed="false">Activar ambiente</button>
+<div class="bottomline">La historia continúa. La identidad cambia.</div>
+</section>
+<section class="reveal" id="reveal">
+<div class="kicker">Arsenal Don Bosco · 23.12.2026</div>
+<h2>Bienvenidos a una nueva era.</h2><div class="tricolor"></div>
+<p>Acá comienza la presentación oficial de la nueva identidad de Arsenal Don Bosco: su escudo, su marca, su imagen y su nueva equipación.</p>
+</section>
+</main>
+<script>
+// 23 de diciembre de 2026, 14:06 en Argentina (UTC−3).
+const launchTime=new Date('2026-12-23T14:06:00-03:00').getTime();
+const byId=id=>document.getElementById(id);const pad=(n,size=2)=>String(n).padStart(size,'0');let hasLaunched=false;
+function tick(){const ms=launchTime-Date.now();if(ms<=0){if(!hasLaunched){hasLaunched=true;byId('countdown').hidden=true;byId('date').hidden=true;byId('headline').hidden=true;byId('lead').hidden=true;byId('launch').style.display='block';}return;}const t=Math.floor(ms/1000);byId('days').textContent=pad(Math.floor(t/86400),3);byId('hours').textContent=pad(Math.floor(t%86400/3600));byId('minutes').textContent=pad(Math.floor(t%3600/60));byId('seconds').textContent=pad(t%60);}
+byId('discover').addEventListener('click',()=>{byId('reveal').classList.add('visible');byId('reveal').scrollIntoView({behavior:'smooth'});});
+// Paisaje sonoro ambiental sintetizado localmente; no requiere archivos ni conexión.
+let ctx=null,master=null,voices=[],noise=null,playing=false;
+function startSound(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;ctx=new AC();master=ctx.createGain();master.gain.value=.0001;master.connect(ctx.destination);master.gain.setTargetAtTime(.11,ctx.currentTime,1);[55,82.41,110,164.81].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain(),filter=ctx.createBiquadFilter();o.type=i===0?'sine':'triangle';o.frequency.value=f;g.gain.value=i===0?.22:.055;filter.type='lowpass';filter.frequency.value=380;o.connect(filter);filter.connect(g);g.connect(master);o.start();voices.push(o);});const b=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*.10;noise=ctx.createBufferSource();noise.buffer=b;noise.loop=true;const f=ctx.createBiquadFilter(),g=ctx.createGain();f.type='lowpass';f.frequency.value=420;g.gain.value=.09;noise.connect(f);f.connect(g);g.connect(master);noise.start();return true;}
+function stopSound(){if(!ctx)return;master.gain.setTargetAtTime(.0001,ctx.currentTime,.2);const old=ctx;setTimeout(()=>{try{voices.forEach(v=>v.stop());noise.stop();old.close();}catch(e){}voices=[];if(ctx===old)ctx=null;},1200);}
+byId('sound').addEventListener('click',()=>{if(!playing){if(!startSound())return;playing=true;byId('sound').textContent='Desactivar ambiente';byId('sound').setAttribute('aria-pressed','true');}else{stopSound();playing=false;byId('sound').textContent='Activar ambiente';byId('sound').setAttribute('aria-pressed','false');}});
+tick();setInterval(tick,1000);
+</script>
+</body></html>

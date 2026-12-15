@@ -1,0 +1,15 @@
+ARSENAL DON BOSCO — SITIO DE CUENTA REGRESIVA
+
+Archivos:
+- index.html: página principal.
+- fonts/Anton.ttf y fonts/MestizoFont.ttf: tipografías utilizadas.
+
+PUBLICAR EN GITHUB PAGES
+1. Descomprimí el ZIP.
+2. En tu repositorio de GitHub, subí index.html y la carpeta fonts completa a la raíz del repositorio.
+3. En Settings > Pages, elegí Deploy from a branch, seleccioná main y /(root), y guardá.
+4. Esperá la publicación y abrí el enlace de GitHub Pages.
+
+La cuenta regresiva apunta al 23/12/2026 a las 14:06, hora argentina (UTC-3).
+La sección de revelación es una base de lanzamiento: todavía hay que incorporar los materiales definitivos cuando quieras hacerlos públicos.
+El sonido es una ambientación sintetizada en el navegador y solo se reproduce si el visitante pulsa Activar ambiente.
